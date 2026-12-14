@@ -1,9 +1,27 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Clock, GraduationCap, IndianRupee, CheckCircle2, ArrowRight, ShieldCheck } from 'lucide-react';
 import { PROGRAMMES } from '../data/hmctData';
 
 export default function ProgrammesSection({ onApplyClick }) {
   const [filter, setFilter] = useState('All');
+  const [inView, setInView] = useState(false);
+  const sectionRef = useRef(null);
+
+  useEffect(() => {
+    const el = sectionRef.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setInView(true);
+          observer.disconnect();
+        }
+      },
+      { threshold: 0.08 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const filtered =
     filter === 'All' ? PROGRAMMES : PROGRAMMES.filter((p) => p.level === filter);
@@ -11,11 +29,16 @@ export default function ProgrammesSection({ onApplyClick }) {
   return (
     <section
       id="programmes"
-      className="bg-[#F8FAFC] py-20 sm:py-24 border-y border-slate-200/70"
+      ref={sectionRef}
+      className="bg-[#F8FAFC] py-16 sm:py-24 border-y border-slate-200/70"
     >
       <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
         {/* Section Header */}
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+        <div
+          className={`flex flex-col gap-5 md:flex-row md:items-end md:justify-between transition-all duration-500 ease-out ${
+            inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
+        >
           <div className="max-w-2xl">
             <span className="inline-block rounded-full bg-blue-50 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-[#2563EB] border border-blue-100">
               Academic Programmes
@@ -23,7 +46,7 @@ export default function ProgrammesSection({ onApplyClick }) {
             <h2 className="mt-3 text-3xl sm:text-4xl font-extrabold text-[#0F172A]">
               Programmes Offered
             </h2>
-            <p className="mt-2.5 text-base text-slate-600">
+            <p className="mt-2.5 text-sm sm:text-base text-slate-600">
               Industry-aligned undergraduate and postgraduate pathways combining culinary science, hotel operations, and hospitality leadership.
             </p>
           </div>
@@ -48,13 +71,16 @@ export default function ProgrammesSection({ onApplyClick }) {
         </div>
 
         {/* Uniform Programme Cards with Smooth Opacity-Interpolated Blue Gradient Hover */}
-        <div className="mt-12 grid grid-cols-1 gap-7 lg:grid-cols-3">
-          {filtered.map((prog) => {
+        <div className="mt-10 sm:mt-12 grid grid-cols-1 gap-6 sm:gap-7 lg:grid-cols-3">
+          {filtered.map((prog, idx) => {
             const isAicte = prog.id === 'bhmct';
             return (
               <div
                 key={prog.id}
-                className="group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-slate-200/90 bg-white p-7 sm:p-8 text-[#0F172A] shadow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-blue-500/80 hover:shadow-2xl hover:shadow-blue-900/20"
+                style={{ transitionDelay: inView ? `${idx * 75}ms` : '0ms' }}
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-[28px] border border-slate-200/90 bg-white p-5 sm:p-8 text-[#0F172A] shadow-sm transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-2 hover:border-blue-500/80 hover:shadow-2xl hover:shadow-blue-900/20 active:scale-[0.99] ${
+                  inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+                }`}
               >
                 {/* Smooth Hardware-Accelerated Blue Gradient Layer */}
                 <div
@@ -78,7 +104,7 @@ export default function ProgrammesSection({ onApplyClick }) {
                   </h3>
 
                   {/* Key Metrics */}
-                  <div className="mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4 transition-colors duration-500 ease-out group-hover:border-white/15 group-hover:bg-white/10">
+                  <div className="mt-5 sm:mt-6 grid grid-cols-1 gap-3 rounded-2xl border border-slate-200/80 bg-[#F8FAFC] p-4 transition-colors duration-500 ease-out group-hover:border-white/15 group-hover:bg-white/10">
                     <div className="flex items-center justify-between text-sm">
                       <span className="flex items-center gap-2 text-slate-600 transition-colors duration-500 ease-out group-hover:text-blue-100">
                         <Clock className="h-4 w-4 text-[#2563EB] transition-colors duration-500 ease-out group-hover:text-blue-200" />
@@ -109,7 +135,7 @@ export default function ProgrammesSection({ onApplyClick }) {
                   </div>
 
                   {/* Focus */}
-                  <div className="mt-6">
+                  <div className="mt-5 sm:mt-6">
                     <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB] transition-colors duration-500 ease-out group-hover:text-blue-200">
                       Programme Focus
                     </div>
@@ -134,7 +160,7 @@ export default function ProgrammesSection({ onApplyClick }) {
                 <button
                   type="button"
                   onClick={() => onApplyClick(prog.title)}
-                  className="relative z-10 mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-500 ease-out group-hover:bg-white group-hover:text-[#1D4ED8] group-hover:shadow-lg cursor-pointer"
+                  className="relative z-10 mt-7 sm:mt-8 inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#2563EB] px-6 py-3.5 text-sm font-bold text-white shadow-sm transition-all duration-500 ease-out group-hover:bg-white group-hover:text-[#1D4ED8] group-hover:shadow-lg cursor-pointer active:scale-[0.98]"
                 >
                   Apply / Enquire for {prog.code}
                   <ArrowRight className="h-4 w-4 transition-transform duration-300 ease-out group-hover:translate-x-1" />

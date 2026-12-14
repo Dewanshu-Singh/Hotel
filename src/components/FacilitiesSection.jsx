@@ -42,10 +42,10 @@ export default function FacilitiesSection() {
           </p>
         </div>
 
-        {/* Interactive Showcase */}
-        <div className="mt-12 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-stretch">
-          {/* Left Selector Tabs */}
-          <div className="lg:col-span-5 flex flex-col gap-3">
+        {/* Interactive Showcase (Mobile: Preview Top + Horizontal Swipe Tabs | Desktop: Left Tabs + Right Preview) */}
+        <div className="mt-10 sm:mt-12 flex flex-col-reverse gap-5 lg:grid lg:grid-cols-12 lg:gap-8 lg:items-stretch">
+          {/* Left Selector Tabs (Swipeable strip on mobile, stacked list on desktop) */}
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 lg:col-span-5 lg:flex-col lg:overflow-visible lg:pb-0">
             {facilitiesWithImages.map((facility, idx) => {
               const isActive = facility.id === activeId;
               return (
@@ -54,9 +54,9 @@ export default function FacilitiesSection() {
                   type="button"
                   onClick={() => setActiveId(facility.id)}
                   onMouseEnter={() => setActiveId(facility.id)}
-                  className={`group text-left rounded-2xl p-5 transition-all duration-300 cursor-pointer border ${
+                  className={`group w-[74vw] max-w-[260px] shrink-0 snap-start lg:w-auto lg:max-w-none text-left rounded-2xl p-4 sm:p-5 transition-all duration-300 cursor-pointer border active:scale-[0.98] ${
                     isActive
-                      ? 'bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] border-blue-500 text-white shadow-lg shadow-blue-600/20 -translate-y-0.5'
+                      ? 'bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] border-blue-500 text-white shadow-lg shadow-blue-600/20 lg:-translate-y-0.5'
                       : 'bg-white border-slate-200/90 text-[#0F172A] hover:border-blue-300 hover:shadow-md'
                   }`}
                 >

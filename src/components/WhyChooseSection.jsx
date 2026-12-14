@@ -75,14 +75,14 @@ export default function WhyChooseSection() {
           </h2>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-10 sm:mt-12 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
           {WHY_CHOOSE_PILLARS.map((pillar, idx) => {
             const Icon = ICON_MAP[pillar.icon] || Award;
             return (
               <div
                 key={pillar.number}
                 style={{ transitionDelay: inView ? `${idx * 65}ms` : '0ms' }}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-[26px] border border-white/80 bg-white p-6 shadow-xl shadow-slate-950/20 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-blue-400 hover:shadow-2xl hover:shadow-blue-900/30 ${
+                className={`group relative flex flex-col justify-between overflow-hidden rounded-2xl sm:rounded-[26px] border border-white/80 bg-white p-4 sm:p-6 shadow-xl shadow-slate-950/20 transition-all duration-300 ease-out hover:-translate-y-1.5 hover:border-blue-400 hover:shadow-2xl hover:shadow-blue-900/30 active:scale-[0.98] ${
                   inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                 }`}
               >
@@ -94,18 +94,18 @@ export default function WhyChooseSection() {
 
                 <div className="relative z-10">
                   <div className="flex items-center justify-between">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-blue-50 text-[#2563EB] shadow-xs transition-all duration-500 ease-out group-hover:scale-110 group-hover:rotate-3 group-hover:bg-white/15 group-hover:text-white">
-                      <Icon className="h-5 w-5" />
+                    <div className="flex h-10 w-10 sm:h-12 sm:w-12 items-center justify-center rounded-xl sm:rounded-2xl bg-blue-50 text-[#2563EB] shadow-xs transition-all duration-500 ease-out group-hover:scale-110 group-hover:rotate-3 group-hover:bg-white/15 group-hover:text-white">
+                      <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
                     </div>
-                    <span className="text-2xl font-extrabold text-slate-200 transition-colors duration-500 ease-out group-hover:text-white/30">
+                    <span className="text-lg sm:text-2xl font-extrabold text-slate-200 transition-colors duration-500 ease-out group-hover:text-white/30">
                       {pillar.number}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-lg font-extrabold text-[#0F172A] transition-colors duration-500 ease-out group-hover:text-white">
+                  <h3 className="mt-3.5 sm:mt-5 text-sm sm:text-lg font-extrabold text-[#0F172A] transition-colors duration-500 ease-out group-hover:text-white leading-snug">
                     {pillar.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-slate-600 transition-colors duration-500 ease-out group-hover:text-blue-50">
+                  <p className="mt-1.5 sm:mt-2 text-xs sm:text-sm leading-relaxed text-slate-600 transition-colors duration-500 ease-out group-hover:text-blue-50">
                     {pillar.description}
                   </p>
                 </div>

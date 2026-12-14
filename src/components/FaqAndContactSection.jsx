@@ -139,7 +139,7 @@ export default function FaqAndContactSection({ onApplyClick }) {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="border-t border-slate-200/70 px-5 sm:px-6 py-4 pl-[66px] sm:pl-[74px] text-sm sm:text-base leading-relaxed text-slate-600">
+                        <div className="border-t border-slate-200/70 px-5 sm:px-6 py-4 sm:pl-[74px] text-sm sm:text-base leading-relaxed text-slate-600">
                           {faq.a}
                         </div>
                       </div>
@@ -155,7 +155,7 @@ export default function FaqAndContactSection({ onApplyClick }) {
       {/* Compact Final CTA Strip (Redirects straight to Hero Apply Now Form) */}
       <section id="contact" className="bg-[#F8FAFC] py-14 sm:py-16 border-t border-slate-200/70">
         <div className="mx-auto max-w-[1380px] px-4 sm:px-8 lg:px-12">
-          <div className="relative overflow-hidden rounded-[32px] bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] p-8 sm:p-12 shadow-xl shadow-blue-900/15">
+          <div className="relative overflow-hidden rounded-[28px] sm:rounded-[32px] bg-gradient-to-br from-[#1E3A8A] via-[#1D4ED8] to-[#2563EB] p-6 sm:p-12 shadow-xl shadow-blue-900/15">
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
               <div className="lg:col-span-8">
                 <h2 className="text-3xl sm:text-4xl font-extrabold leading-tight text-white">

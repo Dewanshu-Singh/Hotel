@@ -17,6 +17,11 @@
     font-family: var(--font-sans);
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
   }
 
   h1, h2, h3, h4 {
@@ -28,6 +33,15 @@
     content-visibility: auto;
     contain-intrinsic-size: 1px 700px;
   }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @keyframes heroFadeUp {
@@ -63,6 +77,17 @@
   }
 }
 
+@keyframes drawerSlide {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .animate-hero-up {
   animation: heroFadeUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -75,10 +100,15 @@
   animation: tabFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
+.animate-drawer {
+  animation: drawerSlide 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-hero-up,
   .animate-hero-card,
-  .animate-tab-in {
+  .animate-tab-in,
+  .animate-drawer {
     animation: none !important;
   }
 }

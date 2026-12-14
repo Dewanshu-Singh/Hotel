@@ -275,7 +275,7 @@ export default function AboutSection() {
                   })}
                 </div>
                 <div className="p-4 sm:p-5 bg-white border-t border-slate-100">
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-col items-start gap-1.5 sm:flex-row sm:items-center sm:justify-between sm:gap-2">
                     <div className="text-base sm:text-lg font-extrabold text-[#0F172A]">
                       {activeArea.title}
                     </div>
@@ -346,16 +346,16 @@ export default function AboutSection() {
             inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
           }`}
         >
-          <div className="mb-7 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+          <div className="mb-6 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-md shadow-blue-600/25">
+              <span className="flex h-10 w-10 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-2xl bg-[#2563EB] text-white shadow-md shadow-blue-600/25">
                 <Camera className="h-5 w-5" />
               </span>
               <div>
                 <div className="text-xs font-bold uppercase tracking-wider text-[#2563EB]">
                   Hands-On Training in Action
                 </div>
-                <h3 className="text-xl sm:text-2xl font-extrabold text-[#0F172A]">
+                <h3 className="text-lg sm:text-2xl font-extrabold text-[#0F172A]">
                   Real Glimpses from SGVU HMCT Labs, Workshops &amp; Hotel Visits
                 </h3>
               </div>
@@ -371,7 +371,7 @@ export default function AboutSection() {
                     setGalleryFilter(tab);
                     setLightboxIdx(null);
                   }}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer ${
+                  className={`rounded-full px-3.5 sm:px-4 py-1.5 text-xs font-semibold transition-all duration-200 cursor-pointer ${
                     galleryFilter === tab
                       ? 'bg-[#2563EB] text-white shadow-sm'
                       : 'text-slate-600 hover:text-[#0F172A]'
@@ -383,14 +383,15 @@ export default function AboutSection() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {/* Mobile Horizontal Snap Carousel + Desktop 3-Col Grid */}
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto pb-2 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:pb-0 lg:grid-cols-3">
             {visibleHighlights.map((photo, idx) => (
               <button
                 key={photo.src}
                 type="button"
                 onClick={() => setLightboxIdx(idx)}
                 style={{ transitionDelay: inView ? `${idx * 75}ms` : '0ms' }}
-                className={`group relative flex flex-col overflow-hidden rounded-[26px] border border-slate-200/80 bg-white text-left shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-blue-300 hover:shadow-2xl hover:shadow-blue-900/10 cursor-pointer ${
+                className={`group relative w-[82vw] max-w-[340px] shrink-0 snap-start sm:w-auto sm:max-w-none flex flex-col overflow-hidden rounded-[26px] border border-slate-200/80 bg-white text-left shadow-sm transition-all duration-500 hover:-translate-y-2 hover:border-blue-300 hover:shadow-2xl hover:shadow-blue-900/10 active:scale-[0.98] cursor-pointer ${
                   inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
                 }`}
               >

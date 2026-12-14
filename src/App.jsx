@@ -1,4 +1,5 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutSection from './components/AboutSection';
@@ -13,6 +14,13 @@ import { PROGRAMMES } from './data/hmctData';
 
 export default function App() {
   const [selectedProgramme, setSelectedProgramme] = useState('');
+  const [showMobileApply, setShowMobileApply] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setShowMobileApply(window.scrollY > 520);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleApplyRedirect = (programmeInput = '') => {
     if (programmeInput) {
@@ -49,6 +57,20 @@ export default function App() {
       </main>
 
       <Footer />
+
+      {/* Mobile Floating Quick-Apply Pill (Visible only after scrolling down on mobile) */}
+      <button
+        type="button"
+        onClick={() => handleApplyRedirect('')}
+        className={`fixed bottom-4 right-4 z-40 sm:hidden inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white shadow-xl shadow-blue-600/35 ring-2 ring-white/80 transition-all duration-300 active:scale-95 ${
+          showMobileApply
+            ? 'opacity-100 translate-y-0 pointer-events-auto'
+            : 'opacity-0 translate-y-4 pointer-events-none'
+        }`}
+      >
+        Apply Now
+        <ArrowUpRight className="h-4 w-4" />
+      </button>
     </div>
   );
 }
