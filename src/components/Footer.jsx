@@ -20,7 +20,7 @@ export default function Footer() {
               </div>
               <div>
                 <div className="text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">
-                  Suresh Gyan Vihar University, Jaipur
+                  Suresh Gyan Vihar
                 </div>
                 <div className="text-base sm:text-lg font-bold text-white">
                   School of Hotel Management &amp; Catering Technology
