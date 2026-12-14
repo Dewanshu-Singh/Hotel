@@ -18,13 +18,8 @@ export default function Footer() {
                   className="h-[126px] w-[126px] max-w-none object-contain"
                 />
               </div>
-              <div>
-                <div className="text-[11px] font-bold uppercase tracking-wider text-[#60A5FA]">
-                  Suresh Gyan Vihar
-                </div>
-                <div className="text-base sm:text-lg font-bold text-white">
-                  School of Hotel Management &amp; Catering Technology
-                </div>
+              <div className="text-lg sm:text-xl font-bold text-white">
+                Gyan Vihar University
               </div>
             </div>
 
